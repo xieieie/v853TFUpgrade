@@ -1,1 +1,1 @@
-/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/output/bin/SDUpgrade
+/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/output/bin/SDUpgrade

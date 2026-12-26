@@ -6,9 +6,9 @@
 extern "C"{
 #endif
 
-extern int LvglService(int w, int h);
-extern int the_tick_to_extern(void);
-extern void RequestUpgradeUI(void);
+ int LvglService(int w, int h);
+ int the_tick_to_extern(void);
+ void RequestUpgradeUI(void);
 
 #if defined(__cplusplus)||defined(c_plusplus)
 }

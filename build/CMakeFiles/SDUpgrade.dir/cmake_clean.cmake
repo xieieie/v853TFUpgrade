@@ -1,4 +1,8 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/SDUpgrade.dir/app/appUp.c.o"
+  "CMakeFiles/SDUpgrade.dir/app/appUp.c.o.d"
+  "CMakeFiles/SDUpgrade.dir/app/upgrade_flag.c.o"
+  "CMakeFiles/SDUpgrade.dir/app/upgrade_flag.c.o.d"
   "CMakeFiles/SDUpgrade.dir/dependencies/SDUpgradeManager.cpp.o"
   "CMakeFiles/SDUpgrade.dir/dependencies/SDUpgradeManager.cpp.o.d"
   "CMakeFiles/SDUpgrade.dir/dependencies/UpgradeUI.c.o"

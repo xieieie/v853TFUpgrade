@@ -1,8 +1,8 @@
-# Install script for directory: /home/hyby/Desktop/v853-release/TFCardUpgradeAPP
+# Install script for directory: /home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/output")
+  set(CMAKE_INSTALL_PREFIX "/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/output")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -39,7 +39,7 @@ endif()
 
 # Set default install directory permissions.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/bin/arm-openwrt-linux-muslgnueabi-objdump")
+  set(CMAKE_OBJDUMP "/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/bin/arm-openwrt-linux-muslgnueabi-objdump")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -49,21 +49,17 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/SDUpgrade"
          RPATH "")
   endif()
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE EXECUTABLE FILES "/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/SDUpgrade")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE EXECUTABLE FILES "/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/build/SDUpgrade")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/SDUpgrade" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/SDUpgrade")
     file(RPATH_CHANGE
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/SDUpgrade"
-         OLD_RPATH "/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/share_lib:"
+         OLD_RPATH "/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/share_lib:"
          NEW_RPATH "")
     if(CMAKE_INSTALL_DO_STRIP)
-      execute_process(COMMAND "/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/bin/arm-openwrt-linux-muslgnueabi-strip" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/SDUpgrade")
+      execute_process(COMMAND "/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/bin/arm-openwrt-linux-muslgnueabi-strip" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/SDUpgrade")
     endif()
   endif()
-endif()
-
-if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/SDUpgrade.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -74,5 +70,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

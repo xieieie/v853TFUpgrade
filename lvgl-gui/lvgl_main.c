@@ -8,6 +8,7 @@
 #include "lv_drv_conf.h"
 #include "lvgl_main.h"
 #include "../dependencies/UpgradeUI.h"
+#include "appUp.h"
 
 static pthread_t threadID;
 int screanWidth = 1440;
@@ -38,9 +39,10 @@ int lvgl_main(int w, int h)
 
     if (buf == NULL) {
         sunxifb_exit();
-        printf("malloc draw buffer fail\n");
+        SD_UPGRADE_LOG("malloc draw buffer fail\n");
         return 0;
     }
+    memset(buf, 0x00, width * height * sizeof(lv_color_t));
 
     /*Initialize a descriptor for the buffer*/
     static lv_disp_draw_buf_t disp_buf;
@@ -110,7 +112,7 @@ int LvglService(int w, int h) {
 	int err = pthread_create(&threadID, NULL, LvglMain, NULL);
 	if(err != 0)
 	{
-	    printf("LvglService error!\n");
+	    SD_UPGRADE_LOG("LvglService error!\n");
 	    return 0;
 	}
 	return 0;

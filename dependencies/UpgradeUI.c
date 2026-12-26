@@ -1,4 +1,3 @@
-// UpgradeUI.c - 完整修复版
 #include "UpgradeUI.h"
 #include <stdio.h>
 #include <string.h>
@@ -156,7 +155,6 @@ void upgrade_ui_show_message(const char* title, const char* message, bool error)
     pthread_mutex_unlock(&g_pending_mutex);
 }
 
-// 关闭进度窗口
 void upgrade_ui_close_progress_window(void) {
     if (upui.progress_window && lv_obj_is_valid(upui.progress_window)) {
         lv_obj_add_flag(upui.progress_window, LV_OBJ_FLAG_HIDDEN);
@@ -172,28 +170,15 @@ void upgrade_ui_close_progress_window(void) {
     }
 }
 
-// // 销毁所有UI资源
-// void upgrade_ui_cleanup(void) {
-//     upgrade_ui_close_progress_window();
-//     ui_initialized = false;
-//     printf("[UpgradeUI] UI cleanup completed\n");
-// }
-
-
-
-
-// 创建升级进度窗口
 void upgrade_ui_create_progress_window(void) {
     printf("[UpgradeUI] Creating progress window...\n");
     memset(&upui, 0, sizeof(upui));
 
-    // 在创建新UI前，先清理屏幕
     lv_obj_t* scr = lv_scr_act();
     if (scr) {
         lv_obj_clean(scr);
     }
 
-    // 创建主窗口
     upui.progress_window = lv_obj_create(lv_scr_act());
     lv_obj_set_size(upui.progress_window, LV_PCT(80), LV_PCT(80));
     lv_obj_align(upui.progress_window, LV_ALIGN_CENTER, 0, 0);
@@ -202,14 +187,12 @@ void upgrade_ui_create_progress_window(void) {
     lv_obj_set_style_radius(upui.progress_window, 10, 0);
     lv_obj_clear_flag(upui.progress_window, LV_OBJ_FLAG_SCROLLABLE);
 
-    // 创建标题标签
     lv_obj_t* title_label = lv_label_create(upui.progress_window);
     lv_label_set_text(title_label, "System Upgrade");
     lv_obj_set_style_text_font(title_label, &lv_font_montserrat_24, 0);
     lv_obj_set_style_text_color(title_label, UI_COLOR_PRIMARY, 0);
     lv_obj_align(title_label, LV_ALIGN_TOP_MID, 0, 20);
 
-    // 创建状态标签
     upui.status_label = lv_label_create(upui.progress_window);
     lv_label_set_text(upui.status_label, "Preparing for an upgrade...");
     lv_obj_set_style_text_font(upui.status_label, &lv_font_montserrat_24, 0);
@@ -218,7 +201,6 @@ void upgrade_ui_create_progress_window(void) {
     lv_obj_align(upui.status_label, LV_ALIGN_TOP_MID, 0, 100);
     lv_label_set_long_mode(upui.status_label, LV_LABEL_LONG_WRAP);
 
-    // 创建警告标签
     upui.warning_label = lv_label_create(upui.progress_window);
     lv_label_set_text(upui.warning_label, "Do not cut off the power or remove the SD card during the upgrade process");
     lv_obj_set_style_text_font(upui.warning_label, &lv_font_montserrat_24, 0);
@@ -227,11 +209,10 @@ void upgrade_ui_create_progress_window(void) {
     lv_obj_align(upui.warning_label, LV_ALIGN_TOP_MID, 0, 200);
     lv_label_set_long_mode(upui.warning_label, LV_LABEL_LONG_WRAP);
 
-    // 创建进度条 - 禁用动画避免冲突
     upui.progress_bar = lv_bar_create(upui.progress_window);
     lv_obj_set_size(upui.progress_bar, LV_PCT(80), 30);
     lv_obj_align(upui.progress_bar, LV_ALIGN_TOP_MID, 0, 350);
-    lv_bar_set_value(upui.progress_bar, 0, LV_ANIM_OFF);                        // 关键：禁用动画
+    lv_bar_set_value(upui.progress_bar, 0, LV_ANIM_OFF);                    
     lv_obj_set_style_bg_opa(upui.progress_bar, LV_OPA_100, 0);
     lv_obj_set_style_bg_opa(upui.progress_bar, LV_OPA_100, LV_PART_INDICATOR);
     lv_obj_set_style_bg_color(upui.progress_bar, lv_color_hex(0x444444), 0);
@@ -239,14 +220,12 @@ void upgrade_ui_create_progress_window(void) {
     lv_obj_set_style_radius(upui.progress_bar, 15, 0);
     lv_obj_set_style_radius(upui.progress_bar, 15, LV_PART_INDICATOR);
 
-    // 创建百分比标签
     upui.percent_label = lv_label_create(upui.progress_window);
     lv_label_set_text(upui.percent_label, "0%");
     lv_obj_set_style_text_font(upui.percent_label, &lv_font_montserrat_24, 0);
     lv_obj_set_style_text_color(upui.percent_label, UI_COLOR_TEXT_WHITE, 0);
     lv_obj_align_to(upui.percent_label, upui.progress_bar, LV_ALIGN_OUT_BOTTOM_MID, 0, 10);
 
-    // 创建进度描述标签
     upui.progress_label = lv_label_create(upui.progress_window);
     lv_label_set_text(upui.progress_label, "Waiting for the start...");
     lv_obj_set_style_text_font(upui.progress_label, &lv_font_montserrat_24, 0);
@@ -254,7 +233,6 @@ void upgrade_ui_create_progress_window(void) {
     lv_obj_set_width(upui.progress_label, LV_PCT(80));
     lv_obj_align_to(upui.progress_label, upui.percent_label, LV_ALIGN_OUT_BOTTOM_MID, 0, 100);
 
-    // 创建底部信息标签
     lv_obj_t* info_label = lv_label_create(upui.progress_window);
     lv_label_set_text(info_label, "v2026.02.05");
     lv_obj_set_style_text_font(info_label, &lv_font_montserrat_24, 0);
