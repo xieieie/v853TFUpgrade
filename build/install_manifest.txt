@@ -1,1 +1,0 @@
-/home/sparkfly/work/t5linux-auto/TFCardUpgrade/TFCardUpgradeAPP/output/bin/SDUpgrade
