@@ -102,12 +102,12 @@ static int rm_rf_unlink_cb(const char *fpath,
         return 0;
     }
 
-    /* ENOENT 很常见（已被上层删除），不打印 */
+
     if (errno == ENOENT) {
         return 0;
     }
 
-    /* 其他错误一定要打印清楚 */
+
     SD_UPGRADE_LOG("rm failed [%s]: %s (%s)\n",
                    type, fpath, strerror(errno));
 
@@ -180,6 +180,16 @@ static void launch_app(void){
     system("/opt/work/app/carplay/runcarplay &");
 }
 
+static int run_cmd(const char *cmd) {
+    printf("[Upgrade] 执行: %s\n", cmd);
+    int ret = system(cmd);
+    if (ret != 0) {
+        fprintf(stderr, "[Upgrade] 命令失败 (%d): %s\n", ret, cmd);
+        return -1;
+    }
+    return 0;
+}
+
 int main(int argc, char* argv[]) { 
     if(!check_TF_mount() || !check_app_upgrade_file(PKG_PATH)){
         if(!check_upgrade_file_version_security(PKG_PATH)){
@@ -187,24 +197,22 @@ int main(int argc, char* argv[]) {
                 unlink(UPGRADE_FLAG);
                 unlink(UPGRADE_RESULT);
             }
-            
         }
     }
-
 
     upgrade_state_t state = upgrade_detect();
     switch (state) {
     case UPGRADE_NONE:
         SD_UPGRADE_LOG("Normal boot\n");
-        launch_app();
+        // launch_app();
         break;
     case UPGRADE_SUCCESS:
         SD_UPGRADE_LOG("Upgrade success, commit and clear flag\n");
 
-        launch_app();
+        // launch_app();
 
-        unlink(UPGRADE_FLAG);
-        unlink(UPGRADE_RESULT);
+        // unlink(UPGRADE_FLAG);
+        // unlink(UPGRADE_RESULT);
         break;
     case UPGRADE_FAILED:
         SD_UPGRADE_LOG("Upgrade failed, enter recovery mode\n");
@@ -212,10 +220,9 @@ int main(int argc, char* argv[]) {
         SD_UPGRADE_LOG("Upgrade ISFLAG, enter recovery mode\n");
         if(check_TF_mount() && check_app_upgrade_file(PKG_PATH)){
             if(check_upgrade_file_version_security(PKG_PATH)){
+                run_cmd("touch /tmp/disable_reboot.flag");
                 
                 upgrade_mark_failed("flash_write_error");
-
-
 
                 LvglService(1440, 720);
 
@@ -318,6 +325,8 @@ int main(int argc, char* argv[]) {
 
                         clear_fb0_all();
 
+                        run_cmd("touch /tmp/disable_reboot.flag");
+
                         kill_proc_app();
                         destory_app_upgrade_monitor_thread();
                         sleep(3);
@@ -370,9 +379,13 @@ success:
     close(client_fd);
     close(server_fd);
     unlink(SOCK_PATH);
+    system("chmod 777 /opt/work/app/carplay/gocsdk");
+    system("chmod 777 /opt/work/app/carplay/carplaylib/zlink.sh");
+    system("chmod 0777 /opt/work/app/carplay/runcarplay");
 
     sleep(3);
     // system("echo 1 > /dev/watchdog");
+
     reboot(RB_AUTOBOOT);
   
 while(1){
