@@ -234,7 +234,7 @@ void upgrade_ui_create_progress_window(void) {
     lv_obj_align_to(upui.progress_label, upui.percent_label, LV_ALIGN_OUT_BOTTOM_MID, 0, 100);
 
     lv_obj_t* info_label = lv_label_create(upui.progress_window);
-    lv_label_set_text(info_label, "v2026.02.05");
+    lv_label_set_text(info_label, "v2026.12.28");
     lv_obj_set_style_text_font(info_label, &lv_font_montserrat_24, 0);
     lv_obj_set_style_text_color(info_label, lv_color_hex(0x888888), 0);
     lv_obj_align(info_label, LV_ALIGN_BOTTOM_MID, 0, -10);
